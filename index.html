@@ -1,1 +1,538 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Արմեն և Անի | Հարսանյաց Հրավեր</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-armenian@5.0.0/index.css">
+    <style>
+        * {
+            font-family: 'Noto Sans Armenian', sans-serif;
+        }
+        body {
+            background-color: #fdf8f4;
+            color: #4a3b32;
+            overflow-x: hidden;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #fdf8f4 0%, #f5ebe0 100%);
+        }
+        .floral-wreath {
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.2s; }
+        
+        .gold-text {
+            color: #b8860b;
+        }
+        .gold-border {
+            border-color: #d4af37;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #b8860b, #8b6914);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(184, 134, 11, 0.3);
+        }
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .section-divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 0 auto;
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        input, textarea, select {
+            transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .heart-beat {
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold gold-text">Ա & Ա</div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <a href="#home" class="hover:text-[#b8860b] transition-colors">Գլխավոր</a>
+                <a href="#story" class="hover:text-[#b8860b] transition-colors">Մեր Պատմությունը</a>
+                <a href="#details" class="hover:text-[#b8860b] transition-colors">Մանրամասներ</a>
+                <a href="#rsvp" class="hover:text-[#b8860b] transition-colors">Հաստատում</a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t">
+            <div class="flex flex-col px-4 py-3 space-y-3 text-sm font-medium text-gray-600">
+                <a href="#home" class="hover:text-[#b8860b]">Գլխավոր</a>
+                <a href="#story" class="hover:text-[#b8860b]">Մեր Պատմությունը</a>
+                <a href="#details" class="hover:text-[#b8860b]">Մանրամասներ</a>
+                <a href="#rsvp" class="hover:text-[#b8860b]">Հաստատում</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative pt-16">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-10 w-32 h-32 bg-pink-200 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-40 h-40 bg-amber-100 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="text-center px-4 py-12 relative z-10">
+            <div class="animate-fade-in-up">
+                <p class="text-sm md:text-base tracking-[0.3em] uppercase text-gray-500 mb-4">Հարսանյաց Հրավեր</p>
+            </div>
+            
+            <div class="animate-fade-in-up delay-1 flex justify-center my-6">
+                <img src="https://image.qwenlm.ai/public_source/9b5db970-bf15-4527-83b5-c68798c60c58/1bc4115a6-5adb-4f82-a863-2020c863f62d.png" 
+                     alt="Floral Wreath" 
+                     class="floral-wreath w-64 h-64 md:w-80 md:h-80 object-contain floating">
+            </div>
+            
+            <div class="animate-fade-in-up delay-2 -mt-8 md:-mt-12 relative z-20">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold gold-text mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.05);">
+                    Արմեն
+                </h1>
+                <div class="flex items-center justify-center my-2">
+                    <span class="text-2xl md:text-3xl text-gray-400 mx-4 heart-beat">♥</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold gold-text mb-6" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.05);">
+                    Անի
+                </h1>
+            </div>
+            
+            <div class="animate-fade-in-up delay-3">
+                <p class="text-lg md:text-xl text-gray-600 mb-2">Մենք ուրախությամբ հրավիրում ենք ձեզ</p>
+                <p class="text-lg md:text-xl text-gray-600 mb-8">մեր կյանքի ամենագեղեցիկ րը տոնելու</p>
+            </div>
+            
+            <div class="animate-fade-in-up delay-4">
+                <div class="inline-block px-8 py-4 border-2 gold-border rounded-full">
+                    <p class="text-2xl md:text-3xl font-bold text-gray-700">07.07.2026</p>
+                </div>
+            </div>
+            
+            <div class="animate-fade-in-up delay-4 mt-12">
+                <a href="#rsvp" class="btn-gold px-8 py-3 rounded-full text-sm md:text-base font-semibold tracking-wide inline-block">
+                    Հաստատել Մասնակցությունը
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center scroll-reveal">
+            <h2 class="text-3xl md:text-4xl font-bold gold-text mb-2">Հաշվարկ</h2>
+            <div class="section-divider mb-8"></div>
+            <p class="text-gray-600 mb-10">Մինչև մեր մեծ օրը մնացել է</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="countdown-box rounded-2xl p-6 shadow-sm">
+                    <div id="days" class="text-4xl md:text-5xl font-bold gold-text mb-2">000</div>
+                    <div class="text-sm md:text-base text-gray-500 uppercase tracking-wider">Օր</div>
+                </div>
+                <div class="countdown-box rounded-2xl p-6 shadow-sm">
+                    <div id="hours" class="text-4xl md:text-5xl font-bold gold-text mb-2">00</div>
+                    <div class="text-sm md:text-base text-gray-500 uppercase tracking-wider">Ժամ</div>
+                </div>
+                <div class="countdown-box rounded-2xl p-6 shadow-sm">
+                    <div id="minutes" class="text-4xl md:text-5xl font-bold gold-text mb-2">00</div>
+                    <div class="text-sm md:text-base text-gray-500 uppercase tracking-wider">Րոպե</div>
+                </div>
+                <div class="countdown-box rounded-2xl p-6 shadow-sm">
+                    <div id="seconds" class="text-4xl md:text-5xl font-bold gold-text mb-2">00</div>
+                    <div class="text-sm md:text-base text-gray-500 uppercase tracking-wider">Վայրկյան</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story" class="py-20 hero-bg">
+        <div class="max-w-4xl mx-auto px-4 text-center scroll-reveal">
+            <h2 class="text-3xl md:text-4xl font-bold gold-text mb-2">Մեր Պատմությունը</h2>
+            <div class="section-divider mb-12"></div>
+            
+            <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-white/50">
+                <div class="text-6xl mb-6">💍</div>
+                <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+                    երը գտնում է ր ճանապարհը ամենաանսպասելի պահերին։ Մեր պատմությունը սկսվեց մի գեղեցիկ գարնանային օր, 
+                    և այդ օրվանից մենք գիտեինք, որ մեր սրտերը միշտ միասին կլինեն։
+                </p>
+                <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+                    Այժմ մենք պատրաստվում ենք սկսել մեր կյանքի նոր գլուխը՝ որպես ընտանիք, և ուզում ենք, 
+                    որ դուք՝ մեր սիրելիներդ, լինեք մեր կողքին այս անմոռանալի օրը։
+                </p>
+                <div class="flex justify-center items-center space-x-4 mt-8">
+                    <div class="h-px w-16 bg-gradient-to-r from-transparent to-[#d4af37]"></div>
+                    <span class="text-2xl gold-text">7</span>
+                    <div class="h-px w-16 bg-gradient-to-l from-transparent to-[#d4af37]"></div>
+                </div>
+                <p class="text-sm text-gray-500 mt-4 italic">«Սերը երբեք ի անցնում»</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section id="details" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-3xl md:text-4xl font-bold gold-text mb-2">Մանրամասներ</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Date -->
+                <div class="scroll-reveal text-center bg-gradient-to-b from-[#fdf8f4] to-white rounded-2xl p-8 shadow-md border border-[#f5ebe0] hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-[#d4af37] to-[#b8860b] rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold gold-text mb-3">Ամսաթիվ</h3>
+                    <p class="text-2xl font-bold text-gray-700 mb-1">07 Հուլիսի</p>
+                    <p class="text-lg text-gray-600">2026 .</p>
+                    <p class="text-sm text-gray-500 mt-2">Երեքշաբթի</p>
+                </div>
+                
+                <!-- Time -->
+                <div class="scroll-reveal text-center bg-gradient-to-b from-[#fdf8f4] to-white rounded-2xl p-8 shadow-md border border-[#f5ebe0] hover:shadow-xl transition-shadow" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-[#d4af37] to-[#b8860b] rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold gold-text mb-3">ամ</h3>
+                    <p class="text-2xl font-bold text-gray-700 mb-1">18:00</p>
+                    <p class="text-lg text-gray-600">Երեկոյան</p>
+                    <p class="text-sm text-gray-500 mt-2">Հյուրերի ընդունելություն</p>
+                </div>
+                
+                <!-- Location -->
+                <div class="scroll-reveal text-center bg-gradient-to-b from-[#fdf8f4] to-white rounded-2xl p-8 shadow-md border border-[#f5ebe0] hover:shadow-xl transition-shadow" style="transition-delay: 0.4s;">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-[#d4af37] to-[#b8860b] rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold gold-text mb-3">Վայր</h3>
+                    <p class="text-2xl font-bold text-gray-700 mb-1">«Արարատ»</p>
+                    <p class="text-lg text-gray-600">Պանդոկ</p>
+                    <p class="text-sm text-gray-500 mt-2">Երևան, Հայաստան</p>
+                </div>
+            </div>
+            
+            <!-- Program -->
+            <div class="mt-16 scroll-reveal">
+                <h3 class="text-2xl font-bold gold-text text-center mb-8">Օրվա Ծրագիր</h3>
+                <div class="max-w-2xl mx-auto space-y-4">
+                    <div class="flex items-center bg-white rounded-xl p-4 shadow-sm border border-[#f5ebe0]">
+                        <div class="w-20 text-center font-bold gold-text">17:30</div>
+                        <div class="w-px h-12 bg-[#d4af37] mx-4"></div>
+                        <div class="text-gray-700">Հյուրերի ընդունելություն և ողջույնի ըմպելիք</div>
+                    </div>
+                    <div class="flex items-center bg-white rounded-xl p-4 shadow-sm border border-[#f5ebe0]">
+                        <div class="w-20 text-center font-bold gold-text">18:00</div>
+                        <div class="w-px h-12 bg-[#d4af37] mx-4"></div>
+                        <div class="text-gray-700">Քաղաքացիական արարողություն</div>
+                    </div>
+                    <div class="flex items-center bg-white rounded-xl p-4 shadow-sm border border-[#f5ebe0]">
+                        <div class="w-20 text-center font-bold gold-text">19:00</div>
+                        <div class="w-px h-12 bg-[#d4af37] mx-4"></div>
+                        <div class="text-gray-700">Եկեղեցական արարողություն</div>
+                    </div>
+                    <div class="flex items-center bg-white rounded-xl p-4 shadow-sm border border-[#f5ebe0]">
+                        <div class="w-20 text-center font-bold gold-text">20:00</div>
+                        <div class="w-px h-12 bg-[#d4af37] mx-4"></div>
+                        <div class="text-gray-700">Ընթրիք և տոնակատարություն</div>
+                    </div>
+                    <div class="flex items-center bg-white rounded-xl p-4 shadow-sm border border-[#f5ebe0]">
+                        <div class="w-20 text-center font-bold gold-text">23:00</div>
+                        <div class="w-px h-12 bg-[#d4af37] mx-4"></div>
+                        <div class="text-gray-700">արեր և զվարանք</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dress Code -->
+    <section class="py-16 hero-bg">
+        <div class="max-w-3xl mx-auto px-4 text-center scroll-reveal">
+            <h2 class="text-3xl md:text-4xl font-bold gold-text mb-2">Հագուստի Կոդ</h2>
+            <div class="section-divider mb-8"></div>
+            <p class="text-gray-600 mb-8">Մենք նդրում ենք հետևել հետևյալ գունային գամմային</p>
+            
+            <div class="flex justify-center space-x-4 mb-6">
+                <div class="w-16 h-16 rounded-full bg-[#fdf8f4] border-2 border-[#d4af37] shadow-md" title="Սպիտակ/Կրեմ"></div>
+                <div class="w-16 h-16 rounded-full bg-[#f5ebe0] border-2 border-[#d4af37] shadow-md" title="Բեժ"></div>
+                <div class="w-16 h-16 rounded-full bg-[#d4af37] border-2 border-[#b8860b] shadow-md" title="Ոսկեգույն"></div>
+                <div class="w-16 h-16 rounded-full bg-[#b8860b] border-2 border-[#8b6914] shadow-md" title="որ ոսկեգույն"></div>
+            </div>
+            <p class="text-sm text-gray-500 italic">նդրում ենք խուսափել սև և կարմիր գույներից</p>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="py-20 bg-white">
+        <div class="max-w-2xl mx-auto px-4 scroll-reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold gold-text mb-2">Հաստատում</h2>
+                <div class="section-divider mb-6"></div>
+                <p class="text-gray-600">Խնդրում ենք հաստատել ձեր մասնակցությունը մինչև 01.06.2026</p>
+            </div>
+            
+            <form id="rsvpForm" class="bg-gradient-to-b from-[#fdf8f4] to-white rounded-3xl p-8 md:p-12 shadow-xl border border-[#f5ebe0]">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Անուն Ազգանուն *</label>
+                        <input type="text" id="guestName" required 
+                               class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-700"
+                               placeholder="եր անունը">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Հեռախոսահամար</label>
+                        <input type="tel" id="guestPhone" 
+                               class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-700"
+                               placeholder="+374 XX XXX XXX">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Մասնակցություն *</label>
+                        <select id="attendance" required 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-700">
+                            <option value="">Ընտրեք...</option>
+                            <option value="yes">Այո, կմասնակցեմ</option>
+                            <option value="no">Ցավոք, չեմ կարող</option>
+                        </select>
+                    </div>
+                    
+                    <div id="guestsCount" class="hidden">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Հյուրերի քանակ</label>
+                        <select id="guestsNumber" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-700">
+                            <option value="1">1 հոգի</option>
+                            <option value="2">2 հոգի</option>
+                            <option value="3">3 հոգի</option>
+                            <option value="4">4 հոգի</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Ուղերձ նորապսակներին</label>
+                        <textarea id="guestMessage" rows="4" 
+                                  class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-700 resize-none"
+                                  placeholder="Ձեր բարեմաղթանքները..."></textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full btn-gold py-4 rounded-xl font-bold text-lg tracking-wide">
+                        Ուղարկել
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden text-center bg-green-50 rounded-3xl p-8 border border-green-200">
+                <div class="text-5xl mb-4">🎉</div>
+                <h3 class="text-2xl font-bold text-green-700 mb-2">Շնորհակալություն!</h3>
+                <p class="text-green-600">Ձեր պատասխանը հաջողությամբ ուղարկվեց։ Սպասում ենք ձեզ!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 hero-bg text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-4xl gold-text font-bold mb-4">Արմեն & Անի</div>
+            <p class="text-gray-500 mb-6">07.07.2026</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#home" class="text-gray-400 hover:text-[#b8860b] transition-colors">լխավոր</a>
+                <a href="#story" class="text-gray-400 hover:text-[#b8860b] transition-colors">Պատմություն</a>
+                <a href="#details" class="text-gray-400 hover:text-[#b8860b] transition-colors">Մանրամասներ</a>
+                <a href="#rsvp" class="text-gray-400 hover:text-[#b8860b] transition-colors">Հաստատում</a>
+            </div>
+            <div class="section-divider mb-6"></div>
+            <p class="text-sm text-gray-400">
+                Սիրով պատրաստված մեր սիրելիների համար 💕
+            </p>
+            <p class="text-xs text-gray-300 mt-4">© 2026 Արմեն և Անի</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const weddingDate = new Date('2026-07-07T18:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = String(days).padStart(3, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '000';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // RSVP Form
+        const attendanceSelect = document.getElementById('attendance');
+        const guestsCountDiv = document.getElementById('guestsCount');
+        
+        attendanceSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'yes') {
+                guestsCountDiv.classList.remove('hidden');
+            } else {
+                guestsCountDiv.classList.add('hidden');
+            }
+        });
+        
+        const rsvpForm = document.getElementById('rsvpForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Ուղարկվում է...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                rsvpForm.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1500);
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
 
